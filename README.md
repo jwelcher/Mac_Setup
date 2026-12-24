@@ -78,7 +78,7 @@ Run a single script (by filename or substring):
 
 - `setup.sh` — Orchestrator that runs executable `scripts/[0-9][0-9]-*.sh` files in sorted order.
 - `lib/common.sh` — Shared helpers (`log`, `run` with `--dry-run` support, `apply_system_settings`).
-- `scripts/10-keyboard.sh` — Permanently maps **Caps Lock → Control** via `defaults -currentHost` (`com.apple.keyboard.modifiermapping.*`), the same native preference store used by *System Settings → Keyboard → Keyboard Shortcuts → Modifier Keys* (no LaunchAgent).
+- `scripts/10-keyboard.sh` — Permanently maps **Caps Lock → Control** via `defaults -currentHost` (`com.apple.keyboard.modifiermapping.*`), the same native preference store used by *System Settings → Keyboard → Keyboard Shortcuts → Modifier Keys* (no LaunchAgent), and sets **key repeat rate** to fastest (`KeyRepeat -int 2`).
 - `scripts/20-trackpad.sh` — Turns **off** natural scrolling and sets **secondary click to lower-right corner** (built-in and Bluetooth/Magic Trackpads).
 - `scripts/30-finder.sh` — Shows **hard disks on the Desktop** in Finder and restarts Finder to apply immediately.
 - `scripts/50-menu-bar.sh` — Shows **Fast User Switching** as an icon in the menu bar (`com.apple.controlcenter` `UserSwitcher` and `userMenuExtraStyle`; runs `sudo` only if `MultipleSessionEnabled` is not already enabled system-wide).
@@ -110,8 +110,9 @@ Note that `-array` replaces the full modifier mapping list for each keyboard ID;
 ## Verifying Current Settings
 
 ```sh
-# Keyboard modifier mappings
+# Keyboard modifier mappings & key repeat rate (2 = fastest GUI setting)
 defaults -currentHost read -g | grep -A 8 modifiermapping
+defaults read -g KeyRepeat
 
 # Natural scrolling (0 = off)
 defaults read -g com.apple.swipescrolldirection

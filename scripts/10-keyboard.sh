@@ -89,5 +89,11 @@ for id in "${KEYBOARD_IDS[@]}"; do
 done
 
 apply_system_settings
-log "Keyboard modifier mapping configured. Note: an external keyboard paired later"
+
+log "Setting key repeat rate to fastest (KeyRepeat=2)..."
+# 2 is the fastest setting exposed in System Settings -> Keyboard (15 ms is 1,
+# which goes faster than the GUI slider allows).
+run defaults write -g KeyRepeat -int 2
+
+log "Keyboard configuration complete. Note: an external keyboard paired later"
 log "can be picked up by re-running ./setup.sh 10-keyboard.sh while it is connected."
